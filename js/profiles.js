@@ -3,7 +3,7 @@ const vfProfiles = {
     "role": "Asistente de diseño, desarrollo web y animaciones",
     "links": [
       [
-        "+57 3002668999",
+        "+57 300 2668999",
         "tel:+573002668999",
         "telephone"
       ],
@@ -46,7 +46,7 @@ const vfProfiles = {
     "role": "Dirección y dirección de diseño",
     "links": [
       [
-        "+57 3115525451",
+        "+57 311 5525451",
         "tel:+573115525451",
         "telephone"
       ],
@@ -95,7 +95,33 @@ const vfProfiles = {
   },
   "victoria": {
     "role": "Productora y asistente de diseño",
-    "links": [],
+    "links": [
+      [
+        "+57 302 4609076",
+        "tel:+573024609076",
+        "telephone"
+      ],
+      [
+        "ariwwcastle@gmail.com",
+        "mailto:ariwwcastle@gmail.com",
+        "envelope"
+      ],
+      [
+        "Instagram",
+        "https://www.instagram.com/ariwcastle?lqvp=a2wwN2dpYnRsdHVi",
+        "instagram"
+      ],
+      [
+        "Prototipo",
+        "https://ar1-rgb.github.io/prototipo/",
+        "box-arrow-up-right"
+      ],
+      [
+        "Portafolio",
+        "https://ar1-rgb.github.io/portafolio/",
+        "box-arrow-up-right"
+      ]
+    ],
     "gallery": [
       "img/equipo/galerias/victoria/1.jpg",
       "img/equipo/galerias/victoria/2.jpg",
@@ -113,7 +139,7 @@ const vfProfiles = {
     "role": "Asistente de programación y arte",
     "links": [
       [
-        "+57 3058755288",
+        "+57 305 8755288",
         "tel:+573058755288",
         "telephone"
       ],
@@ -142,7 +168,7 @@ const vfProfiles = {
     "role": "Asistente de marketing de la productora",
     "links": [
       [
-        "+57 3014347587",
+        "+57 301 4347587",
         "tel:+573014347587",
         "telephone"
       ],
@@ -174,7 +200,7 @@ const vfProfiles = {
     "role": "Dirección de desarrollo web y dirección de sonido",
     "links": [
       [
-        "+57 3223518311",
+        "+57 322 3518311",
         "tel:+573223518311",
         "telephone"
       ],
@@ -207,7 +233,7 @@ const vfProfiles = {
     "role": "Director de marketing, asistente de producción y claqueta",
     "links": [
       [
-        "+57 3223610372",
+        "+57 322 3610372",
         "tel:+573223610372",
         "telephone"
       ],
@@ -252,7 +278,7 @@ const vfProfiles = {
     "role": "Asistente de iluminación, sonido y merchandising",
     "links": [
       [
-        "+57 3043521006",
+        "+57 304 3521006",
         "tel:+573043521006",
         "telephone"
       ],
