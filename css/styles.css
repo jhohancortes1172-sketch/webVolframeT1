@@ -232,7 +232,8 @@
       justify-content: center;
       width: 40%;
       height: 70px;
-      border: 1px solid var(--vf-white);
+      border: 0;
+      outline: none;
       font-weight: 700;
       font-size: 22px;
       background-color: #E60023;
@@ -388,3 +389,35 @@
       .work-play { transform: scale(1); }
     }
 
+
+/* Perfiles individuales y visor multimedia · VOLFRAME */
+.vf-profile-hint {font-size:.76rem;font-weight:600;color:var(--vf-white);}
+.team-card:focus-visible,.vf-media-card:focus-visible {outline:3px solid var(--vf-magenta);outline-offset:4px;}
+.vf-media-card .work-overlay {opacity:1;background:linear-gradient(0deg,rgba(7,10,58,.9),transparent 65%);}
+.vf-media-card .work-play {transform:scale(1);}
+.vf-dialog-open {overflow:hidden;}
+.vf-detail {position:fixed;width:min(94vw,680px);max-width:none;max-height:90dvh;overflow:auto;color:var(--vf-gray);background:radial-gradient(ellipse at top right,var(--vf-blue-deep),transparent 70%),var(--vf-bg);border:1px solid var(--vf-border);border-radius:24px;padding:clamp(18px,4vw,36px);box-shadow:0 25px 90px rgba(0,0,0,.7);margin:auto;}
+.vf-detail:has(.vf-media-detail){width:min(94vw,1000px);}
+.vf-detail::backdrop{background:rgba(5,7,16,.85);backdrop-filter:blur(8px);}
+.vf-close{position:sticky;top:0;float:right;z-index:3;width:40px;height:40px;display:grid;place-items:center;background:var(--vf-bg);color:white;border:1px solid var(--vf-border);border-radius:50%;}
+.vf-close:hover{background:var(--vf-red);}
+.vf-profile-content{text-align:center;clear:both;}
+.vf-profile-photo{width:clamp(130px,32vw,190px);height:clamp(130px,32vw,190px);margin:10px auto 20px;box-shadow:0 0 30px rgba(230,0,35,.22);}
+.vf-profile-content h2,.vf-media-detail h2{font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);}
+.vf-role{font-size:.94rem;margin:0 auto 24px;max-width:450px;}
+.vf-contact-list{display:grid;gap:10px;text-align:left;margin:0 auto 24px;max-width:480px;}
+.vf-contact-row{display:flex;align-items:center;gap:12px;border:1px solid var(--vf-border);background:var(--vf-card);border-radius:12px;color:var(--vf-white);padding:8px 12px;text-decoration:none;overflow-wrap:anywhere;font-size:.9rem;}
+.vf-contact-row span:nth-child(2){min-width:0;flex:1;}
+a.vf-contact-row:hover{border-color:var(--vf-red);color:var(--vf-white);background:rgba(230,0,35,.12);}
+.vf-contact-icon{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--vf-blue);color:white;}
+.vf-link-arrow{margin-left:auto;}
+#vfGallery{padding:25px 0 0;}
+#vfGallery h3{font-size:1.2rem;}
+.vf-carousel{position:relative;background:#070a13;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:180px;}
+.vf-photo-link{display:flex;width:100%;justify-content:center;}
+.vf-gallery-image{width:100%;height:min(48vh,420px);object-fit:contain;touch-action:pan-y;}
+.vf-prev,.vf-next{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:1px solid var(--vf-border);border-radius:50%;background:rgba(11,15,25,.9);color:white;width:40px;height:40px;}
+.vf-prev{left:8px;}.vf-next{right:8px;}.vf-prev:hover,.vf-next:hover{background:var(--vf-red);}
+.vf-count{margin:10px 0 0;font-size:.85rem;}
+.vf-media-detail{clear:both;text-align:center;}.vf-media-detail video,.vf-media-detail img{width:100%;max-height:65dvh;object-fit:contain;background:#000;border-radius:12px;display:block;margin:15px auto 0;}
+@media(max-width:480px){.team-card{padding:1rem .5rem;}.team-card .team-photo{width:100px;height:100px;}.vf-contact-row{font-size:.8rem;}.vf-gallery-toggle{font-size:.85rem;padding:.7rem 1rem;}}
