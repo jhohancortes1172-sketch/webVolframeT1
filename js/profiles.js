@@ -195,7 +195,11 @@ const vfProfiles = {
       ]
     ],
     "gallery": [
-      "img/equipo/galerias/sebastian/perfil-1.jpg"
+      "img/equipo/galerias/sebastian/perfil-1.jpg",
+      "img/equipo/galerias/sebastian/DSC01087.JPG.jpeg",
+      "img/equipo/galerias/sebastian/DSC01093.JPG.jpeg",
+      "img/equipo/galerias/sebastian/DSC01102.JPG.jpeg",
+      "img/equipo/galerias/sebastian/DSC01398.JPG.jpeg"
     ],
     "name": "Sebastián Cortés"
   },
