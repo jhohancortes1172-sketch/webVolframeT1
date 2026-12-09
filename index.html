@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0B0F19">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <meta property="og:title" content="VOLFRAME | Productora Audiovisual y Agencia Creativa">
-  <meta property="og:image" content="img/grupo.webp">
+  <meta property="og:image" content="img/grupo.jpg">
   <meta name="description"
     content="Volframe: productora audiovisual y agencia creativa en formación dentro del SENA. Estrategia, diseño y video.">
 
@@ -22,10 +22,31 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <script>try{if(sessionStorage.getItem('vfPre'))document.documentElement.classList.add('no-pre')}catch(e){}</script>
+  <noscript><style>#preloader{display:none!important}html:not(.loaded) .ch,html:not(.loaded) #inicio .reveal{opacity:1!important}</style></noscript>
 </head>
 
 <body>
-  <canvas id="fluid" aria-hidden="true"></canvas>
+  <!-- Entrada: claqueta -->
+  <div id="preloader" aria-hidden="true">
+    <div class="ph t"></div><div class="ph b"></div>
+    <div class="pre-content">
+      <div class="leader"><span class="lx"></span><span class="ly"></span><b id="preNum">3</b></div>
+      <div class="clap">
+        <div class="clap-top" id="clapTop"></div>
+        <div class="clap-body"><span>VOLFRAME</span><span>ESC. 01 · TOMA 01</span><small>PRODUCTORA AUDIOVISUAL</small></div>
+      </div>
+      <p class="pre-action" id="preAction">¡ACCIÓN!</p>
+      <button type="button" class="pre-skip" id="preSkip" tabindex="-1">Saltar</button>
+    </div>
+    <div class="flash"></div>
+  </div>
+  <div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cur-ring" id="curRing" aria-hidden="true"><span id="curLabel"></span></div>
+  <div class="cur-dot" id="curDot" aria-hidden="true"></div>
+  <div id="scrollBar" aria-hidden="true"></div>
 
   <!-- =========================================================
        NAVBAR
@@ -43,6 +64,8 @@
       <div class="collapse navbar-collapse" id="navMenu">
         <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#zero">Zero</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proceso">Proceso</a></li>
           <li class="nav-item"><a class="nav-link" href="#portafolio">Portafolio</a></li>
           <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
           <li class="nav-item"><a class="nav-link" href="#buzon">Buzón</a></li>
@@ -72,19 +95,22 @@
             </p>
             <div class="d-flex flex-wrap gap-3 reveal d3">
               <a href="#portafolio" class="btn btn-vf btn-lg"><i class="bi bi-play-circle me-2"></i>Ver Portafolio</a>
+              <a href="#zero" class="btn btn-vf-outline btn-lg"><i class="bi bi-stars me-2"></i>Conoce a Zero</a>
               <a href="#contacto" class="btn btn-vf-outline btn-lg"><i class="bi bi-envelope me-2"></i>Contáctanos</a>
             </div>
           </div>
 
-          <div class="col-lg-5 reveal d2">
+          <div class="col-lg-5 reveal d2 hero-col">
             <!-- VIDEO VERTICAL 9:16 · Trailer "Entre Páginas".
                  Para cambiarlo: reemplaza video/trailer-entre-paginas.mp4 (y img/trailer-poster.jpg).
                  Inicia en silencio (los navegadores bloquean el autoplay con sonido); el botón activa el audio. -->
-            <div class="hero-visual">
+            <div class="hero-visual" id="heroVisual">
+              <i class="vf-c tl"></i><i class="vf-c tr"></i><i class="vf-c bl"></i><i class="vf-c br"></i>
+              <span class="vf-spec">24 FPS · ISO 800 · f/2.8</span>
               <video id="heroVideo" class="hero-video" src="video/trailer-entre-paginas.mp4"
                 poster="img/trailer-poster.jpg" autoplay muted loop playsinline preload="metadata"
                 aria-label="Tráiler Entre Páginas de Volframe"></video>
-              <span class="rec">REC</span>
+              <span class="rec">REC <em id="heroTC">00:00:00:00</em></span>
               <button type="button" id="heroSound" class="hero-sound" aria-label="Activar sonido" aria-pressed="false">
                 <i class="bi bi-volume-mute-fill"></i>
               </button>
@@ -95,6 +121,99 @@
       <a href="#portafolio" class="scroll-hint" aria-label="Bajar"><i class="bi bi-chevron-double-down"></i></a>
     </section>
 
+    <section id="zero" class="zero-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal">
+            <span class="section-tag">Mascota de la marca</span>
+            <h2 class="section-title">Conoce a <span>Zero</span></h2>
+            <p class="zero-sub">Zero es la chispa visual de VOLFRAME: un personaje que resume energía, juego, movimiento y la mezcla entre diseño, video, sonido y desarrollo creativo. En esta nueva versión se integra como parte viva de la experiencia de la página.</p>
+            <div class="zero-pillbar">
+              <span>Motion</span>
+              <span>Branding</span>
+              <span>Audiovisual</span>
+              <span>Web</span>
+            </div>
+            <div class="zero-actions d-flex flex-wrap gap-3">
+              <button type="button" class="btn btn-vf btn-lg" id="zeroOpen"><i class="bi bi-play-circle me-2"></i>Ver presentación</button>
+              <a href="#equipo" class="btn btn-vf-outline btn-lg"><i class="bi bi-people me-2"></i>Conoce el equipo</a>
+            </div>
+            <div class="zero-bubble-card reveal d1">
+              <i class="bi bi-chat-heart-fill"></i>
+              <p id="zeroSpeech">Hola, soy Zero. Bienvenido a la dimensión creativa de Volframe.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal d1">
+            <div class="zero-stage" id="zeroStage" data-cursor="ZERO">
+              <div class="zero-orbit orbit-a"></div>
+              <div class="zero-orbit orbit-b"></div>
+              <div class="zero-orbit orbit-c"></div>
+              <span class="zero-chip chip-a"><i class="bi bi-camera-reels"></i> Video</span>
+              <span class="zero-chip chip-b"><i class="bi bi-palette"></i> Diseño</span>
+              <span class="zero-chip chip-c"><i class="bi bi-soundwave"></i> Sonido</span>
+              <span class="zero-chip chip-d"><i class="bi bi-code-slash"></i> Web</span>
+              <div class="zero-glow"></div>
+              <div class="zero-video-shell">
+                <video class="zero-video" id="zeroInline" autoplay muted loop playsinline preload="metadata" poster="img/mascota/zero-poster.jpg">
+                  <source src="video/mascota/zero-presentandose.mp4" type="video/mp4">
+                  <source src="video/mascota/zero-presentandose.webm" type="video/webm">
+                </video>
+              </div>
+            </div>
+            <p class="zero-caption">Una presencia animada que acompaña la navegación y refuerza la identidad visual de la marca.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROCESO · escena fija que se "explota" al hacer scroll
+         ========================================================= -->
+    <section id="proceso" class="story" aria-label="Así se arma una producción">
+      <div class="story-pin">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-5 story-copy">
+              <span class="section-tag">Cómo trabajamos</span>
+              <h2 class="section-title">Así se arma una <span>producción</span></h2>
+              <ol class="story-steps" id="storySteps"><li data-i="0"><span>01</span><div><h4>Idea</h4><p>Todo parte de una conversación: objetivos, público y una idea que valga la pena contar.</p></div></li><li data-i="1"><span>02</span><div><h4>Guion</h4><p>La idea se vuelve estructura: guion, storyboard y plan de producción.</p></div></li><li data-i="2"><span>03</span><div><h4>Rodaje</h4><p>Cámara, luz y sonido en set. Cada toma pensada para la edición.</p></div></li><li data-i="3"><span>04</span><div><h4>Postproducción</h4><p>Montaje, color, animación y mezcla de audio le dan identidad al resultado.</p></div></li><li data-i="4"><span>05</span><div><h4>Entrega</h4><p>Piezas listas para redes, pantalla y marca, en el formato que cada canal necesita.</p></div></li></ol>
+            </div>
+            <div class="col-lg-7">
+              <div class="stage" id="stage" aria-hidden="true">
+                <div class="stack" id="stack"><div class="plate"><div class="sd"><span class="sd-top"><i class="bi bi-camera-reels"></i><em>SD</em></span><span class="sd-label"><span class="plate-n">01</span><b>Idea</b></span><span class="sd-pins"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></span></div></div><div class="plate"><div class="sd"><span class="sd-top"><i class="bi bi-journal-text"></i><em>SD</em></span><span class="sd-label"><span class="plate-n">02</span><b>Guion</b></span><span class="sd-pins"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></span></div></div><div class="plate"><div class="sd"><span class="sd-top"><i class="bi bi-camera-video"></i><em>SD</em></span><span class="sd-label"><span class="plate-n">03</span><b>Rodaje</b></span><span class="sd-pins"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></span></div></div><div class="plate"><div class="sd"><span class="sd-top"><i class="bi bi-scissors"></i><em>SD</em></span><span class="sd-label"><span class="plate-n">04</span><b>Postproducción</b></span><span class="sd-pins"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></span></div></div><div class="plate"><div class="sd"><span class="sd-top"><i class="bi bi-send"></i><em>SD</em></span><span class="sd-label"><span class="plate-n">05</span><b>Entrega</b></span><span class="sd-pins"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></span></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="story-progress" aria-hidden="true"><i id="storyBar"></i></div>
+      </div>
+    </section>
+
+    <!-- Cinta que reacciona a la velocidad del scroll -->
+    <div class="band" aria-hidden="true">
+      <div class="band-track" id="bandTrack">
+        <span>Video</span><span>Reels</span><span>Fotografía</span><span>Diseño</span><span>Animación</span><span>Sonido</span>
+        <span>Video</span><span>Reels</span><span>Fotografía</span><span>Diseño</span><span>Animación</span><span>Sonido</span>
+      </div>
+    </div>
+
+    <!-- Frase que se ilumina palabra por palabra + contadores -->
+    <section class="statement">
+      <div class="container text-center">
+        <p class="statement-text" id="statementText">Idea, imagen y sonido. Producimos contenido que se ve profesional y se siente real.</p>
+        <div class="row g-4 justify-content-center counters">
+          <div class="col-4 col-md-3"><b class="count" data-to="8">0</b><span>Integrantes</span></div>
+          <div class="col-4 col-md-3"><b class="count" data-to="4">0</b><span>Áreas creativas</span></div>
+          <div class="col-4 col-md-3"><b class="count" data-to="1">0</b><span>Productora</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinta de filmación -->
+    <div class="filmstrip exhibition-strip" aria-hidden="true"><div class="film-track" id="filmTrack"><figure><img src="img/equipo/juan.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/01.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/02.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/03.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/04.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/05.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/06.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/07.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/08.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/09.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/10.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/11.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/12.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/13.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/14.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/15.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/isabella.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-1.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-2.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-3.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-4.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-5.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-6.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-7.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-8.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/sebastian.jpg" alt="" loading="lazy"><figcaption>Sebastián Cortés</figcaption></figure><figure><img src="img/equipo/galerias/sebastian/perfil-1.jpg" alt="" loading="lazy"><figcaption>Sebastián Cortés</figcaption></figure><figure><img src="img/equipo/jaime.jpg" alt="" loading="lazy"><figcaption>Jaime Hernández</figcaption></figure><figure><img src="img/equipo/luisa.jpg" alt="" loading="lazy"><figcaption>Luisa Vargas</figcaption></figure><figure><img src="img/equipo/victoria.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/1.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/2.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/3.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/4.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/5.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/6.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/perfil-1.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/perfil-2.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/perfil-3.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/laura.jpg" alt="" loading="lazy"><figcaption>Laura Jiménez</figcaption></figure><figure><img src="img/equipo/galerias/laura/perfil-1.jpg" alt="" loading="lazy"><figcaption>Laura Jiménez</figcaption></figure><figure><img src="img/equipo/alejandro.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/1.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/2.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/3.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/4.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/5.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/6.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/7.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/juan.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/01.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/02.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/03.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/04.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/05.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/06.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/07.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/08.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/09.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/10.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/11.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/12.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/13.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/14.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/galerias/juan/15.jpg" alt="" loading="lazy"><figcaption>Juan Bernal</figcaption></figure><figure><img src="img/equipo/isabella.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-1.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-2.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-3.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-4.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-5.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-6.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-7.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/galerias/isabella/perfil-8.jpg" alt="" loading="lazy"><figcaption>Isabella Vásquez</figcaption></figure><figure><img src="img/equipo/sebastian.jpg" alt="" loading="lazy"><figcaption>Sebastián Cortés</figcaption></figure><figure><img src="img/equipo/galerias/sebastian/perfil-1.jpg" alt="" loading="lazy"><figcaption>Sebastián Cortés</figcaption></figure><figure><img src="img/equipo/jaime.jpg" alt="" loading="lazy"><figcaption>Jaime Hernández</figcaption></figure><figure><img src="img/equipo/luisa.jpg" alt="" loading="lazy"><figcaption>Luisa Vargas</figcaption></figure><figure><img src="img/equipo/victoria.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/1.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/2.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/3.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/4.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/5.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/6.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/perfil-1.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/perfil-2.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/galerias/victoria/perfil-3.jpg" alt="" loading="lazy"><figcaption>Victoria Farías</figcaption></figure><figure><img src="img/equipo/laura.jpg" alt="" loading="lazy"><figcaption>Laura Jiménez</figcaption></figure><figure><img src="img/equipo/galerias/laura/perfil-1.jpg" alt="" loading="lazy"><figcaption>Laura Jiménez</figcaption></figure><figure><img src="img/equipo/alejandro.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/1.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/2.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/3.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/4.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/5.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/6.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure><figure><img src="img/equipo/galerias/alejandro/7.jpg" alt="" loading="lazy"><figcaption>Alejandro Rueda</figcaption></figure></div></div>
+    
+
     <!-- =========================================================
          PORTAFOLIO MULTIMEDIA
          ========================================================= -->
@@ -103,7 +222,7 @@
         <div class="text-center reveal">
           <span class="section-tag">Nuestro trabajo</span>
           <h2 class="section-title">Portafolio <span>Multimedia</span></h2>
-          <p class="section-sub">Proyectos de video, reels, fotografía y diseño creados por el equipo de Volframe.</p>
+          <p class="section-sub">Proyectos de video, reels, animación y diseño creados por el equipo de Volframe.</p>
         </div>
 
         <!-- Filtros: el atributo data-filter debe coincidir con data-category de las tarjetas -->
@@ -111,24 +230,108 @@
           <button class="filter-btn active" data-filter="all">Todos</button>
           <button class="filter-btn" data-filter="video">Video</button>
           <button class="filter-btn" data-filter="reels">Reels</button>
-          <button class="filter-btn" data-filter="foto">Fotografía</button>
           <button class="filter-btn" data-filter="diseno">Diseño</button>
-          <button class="filter-btn" data-filter="animacion">Animaciones</button>
         </div>
 
         <div class="row g-4" id="portfolioGrid">
-<div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="video"><div class="work-card vf-media-card" role="button" tabindex="0" aria-haspopup="dialog" data-media="video/portafolio/IMG_7242.mp4" data-title="Video 01" aria-label="Ver Video 01"><div class="work-media"><img src="img/portafolio/preview-1.jpg" alt="Vista previa de Video 01" loading="lazy"></div><span class="work-play"><i class="bi bi-play-fill"></i></span><div class="work-overlay"><span class="work-cat">Video</span><h5>Video 01</h5></div></div></div>
-<div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="video"><div class="work-card vf-media-card" role="button" tabindex="0" aria-haspopup="dialog" data-media="video/portafolio/IMG_7243.mp4" data-title="Video 02" aria-label="Ver Video 02"><div class="work-media"><img src="img/portafolio/preview-2.jpg" alt="Vista previa de Video 02" loading="lazy"></div><span class="work-play"><i class="bi bi-play-fill"></i></span><div class="work-overlay"><span class="work-cat">Video</span><h5>Video 02</h5></div></div></div>
-<div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="video"><div class="work-card vf-media-card" role="button" tabindex="0" aria-haspopup="dialog" data-media="video/portafolio/IMG_7244.mp4" data-title="Video 03" aria-label="Ver Video 03"><div class="work-media"><img src="img/portafolio/preview-3.jpg" alt="Vista previa de Video 03" loading="lazy"></div><span class="work-play"><i class="bi bi-play-fill"></i></span><div class="work-overlay"><span class="work-cat">Video</span><h5>Video 03</h5></div></div></div>
-<div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="video"><div class="work-card vf-media-card" role="button" tabindex="0" aria-haspopup="dialog" data-media="video/portafolio/IMG_7245.mp4" data-title="Video 04" aria-label="Ver Video 04"><div class="work-media"><img src="img/portafolio/preview-4.jpg" alt="Vista previa de Video 04" loading="lazy"></div><span class="work-play"><i class="bi bi-play-fill"></i></span><div class="work-overlay"><span class="work-cat">Video</span><h5>Video 04</h5></div></div></div>
-<div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="video"><div class="work-card vf-media-card" role="button" tabindex="0" aria-haspopup="dialog" data-media="video/portafolio/IMG_7247.mp4" data-title="Video 05" aria-label="Ver Video 05"><div class="work-media"><img src="img/portafolio/preview-5.jpg" alt="Vista previa de Video 05" loading="lazy"></div><span class="work-play"><i class="bi bi-play-fill"></i></span><div class="work-overlay"><span class="work-cat">Video</span><h5>Video 05</h5></div></div></div>
-<div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="video"><div class="work-card vf-media-card" role="button" tabindex="0" aria-haspopup="dialog" data-media="video/portafolio/IMG_7248.mp4" data-title="Video 06" aria-label="Ver Video 06"><div class="work-media"><img src="img/portafolio/preview-6.jpg" alt="Vista previa de Video 06" loading="lazy"></div><span class="work-play"><i class="bi bi-play-fill"></i></span><div class="work-overlay"><span class="work-cat">Video</span><h5>Video 06</h5></div></div></div>
-<div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="video"><div class="work-card vf-media-card" role="button" tabindex="0" aria-haspopup="dialog" data-media="video/portafolio/IMG_7256.mp4" data-title="Video 07" aria-label="Ver Video 07"><div class="work-media"><img src="img/portafolio/preview-7.jpg" alt="Vista previa de Video 07" loading="lazy"></div><span class="work-play"><i class="bi bi-play-fill"></i></span><div class="work-overlay"><span class="work-cat">Video</span><h5>Video 07</h5></div></div></div>
-<div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="animacion"><div class="work-card vf-media-card" role="button" tabindex="0" aria-haspopup="dialog" data-media="img/portafolio/animacion.jpg" data-title="Animación · imagen" aria-label="Ver Animación · imagen"><div class="work-media"><img src="img/portafolio/animacion.jpg" alt="Vista previa de Animación · imagen" loading="lazy"></div><span class="work-play"><i class="bi bi-arrows-fullscreen"></i></span><div class="work-overlay"><span class="work-cat">Animación</span><h5>Animación · imagen</h5></div></div></div>
-<div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="animacion"><div class="work-card vf-media-card" role="button" tabindex="0" aria-haspopup="dialog" data-media="video/portafolio/animacion.mp4" data-title="Animación · video" aria-label="Ver Animación · video"><div class="work-media"><img src="img/portafolio/preview-9.jpg" alt="Vista previa de Animación · video" loading="lazy"></div><span class="work-play"><i class="bi bi-play-fill"></i></span><div class="work-overlay"><span class="work-cat">Animación</span><h5>Animación · video</h5></div></div></div>
-</div>
+
+          <!-- ========== TARJETA 1 · VIDEO ========== -->
+          <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="video">
+            <div class="work-card">
+              <div class="work-media">
+                <!-- AQUÍ INSERTAR VIDEO/IMAGEN -->
+                <!-- ESPACIO MULTIMEDIA - REEMPLAZAR AQUÍ. Opciones:
+                     <video src="video/proyecto1.mp4" muted loop playsinline controls></video>
+                     <iframe src="https://www.youtube.com/embed/ID_DEL_VIDEO" allowfullscreen></iframe>
+                     <img src="img/proyecto1.jpg" alt="Proyecto 1"> -->
+                <i class="bi bi-film ph-icon"></i>
+              </div>
+              <span class="work-play"><i class="bi bi-play-fill"></i></span>
+              <div class="work-overlay"><span class="work-cat">Video</span>
+                <h5>Título del proyecto 1</h5>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== TARJETA 2 · REELS (formato vertical) ========== -->
+          <div class="col-md-6 col-lg-4 portfolio-item reveal d1" data-category="reels">
+            <div class="work-card tall">
+              <div class="work-media">
+                <!-- AQUÍ INSERTAR VIDEO/IMAGEN (formato vertical 9:16) -->
+                <!-- ESPACIO MULTIMEDIA - REEMPLAZAR AQUÍ: <video src="video/reel1.mp4" muted loop playsinline controls></video> -->
+                <i class="bi bi-phone ph-icon"></i>
+              </div>
+              <span class="work-play"><i class="bi bi-play-fill"></i></span>
+              <div class="work-overlay"><span class="work-cat">Reel</span>
+                <h5>Título del reel 1</h5>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== TARJETA 4 · DISEÑO ========== -->
+          <div class="col-md-6 col-lg-4 portfolio-item reveal" data-category="diseno">
+            <div class="work-card">
+              <div class="work-media">
+                <!-- AQUÍ INSERTAR VIDEO/IMAGEN -->
+                <!-- ESPACIO MULTIMEDIA - REEMPLAZAR AQUÍ: <img src="img/diseno1.jpg" alt="Diseño 1"> -->
+                <i class="bi bi-palette ph-icon"></i>
+              </div>
+              <div class="work-overlay"><span class="work-cat">Diseño</span>
+                <h5>Título del diseño 1</h5>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== TARJETA 5 · VIDEO ========== -->
+          <div class="col-md-6 col-lg-4 portfolio-item reveal d1" data-category="video">
+            <div class="work-card">
+              <div class="work-media">
+                <!-- AQUÍ INSERTAR VIDEO/IMAGEN -->
+                <!-- ESPACIO MULTIMEDIA - REEMPLAZAR AQUÍ -->
+                <i class="bi bi-camera-video ph-icon"></i>
+              </div>
+              <span class="work-play"><i class="bi bi-play-fill"></i></span>
+              <div class="work-overlay"><span class="work-cat">Video</span>
+                <h5>Título del proyecto 2</h5>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== TARJETA 6 · REELS ========== -->
+          <div class="col-md-6 col-lg-4 portfolio-item reveal d2" data-category="reels">
+            <div class="work-card">
+              <div class="work-media">
+                <!-- AQUÍ INSERTAR VIDEO/IMAGEN -->
+                <!-- ESPACIO MULTIMEDIA - REEMPLAZAR AQUÍ -->
+                <i class="bi bi-lightning-charge ph-icon"></i>
+              </div>
+              <span class="work-play"><i class="bi bi-play-fill"></i></span>
+              <div class="work-overlay"><span class="work-cat">Reel</span>
+                <h5>Título del reel 2</h5>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== TARJETA 8 · DISEÑO ========== -->
+          <div class="col-md-6 col-lg-4 portfolio-item reveal d1" data-category="diseno">
+            <div class="work-card">
+              <div class="work-media">
+                <!-- AQUÍ INSERTAR VIDEO/IMAGEN -->
+                <!-- ESPACIO MULTIMEDIA - REEMPLAZAR AQUÍ -->
+                <i class="bi bi-vector-pen ph-icon"></i>
+              </div>
+              <div class="work-overlay"><span class="work-cat">Diseño</span>
+                <h5>Título del diseño 2</h5>
+              </div>
+            </div>
+          </div>
+
+          <!-- Para agregar más proyectos: copia una tarjeta completa y cambia data-category
+               (video | reels | foto | diseno). -->
+        </div>
       </div>
     </section>
+
 
     <!-- =========================================================
          NUESTRO EQUIPO (8 integrantes)
@@ -142,97 +345,116 @@
           </p>
         </div>
 
+        <div class="team-scene" id="teamScene">
+          <div class="team-pin">
+            <div class="team-stage" id="teamStage"><button type="button" class="mcard" data-id="0" data-m="juan" aria-label="Perfil de Juan Bernal"><span class="mcard-n">01</span><span class="mcard-photo"><img src="img/equipo/juan.jpg" alt="Foto de Juan Bernal" width="240" height="240" loading="lazy"></span><b>Juan Bernal</b><small>Asistente de diseño y desarrollo web · Animaciones</small></button><button type="button" class="mcard" data-id="1" data-m="isabella" aria-label="Perfil de Isabella Vásquez"><span class="mcard-n">02</span><span class="mcard-photo"><img src="img/equipo/isabella.jpg" alt="Foto de Isabella Vásquez" width="240" height="240" loading="lazy"></span><b>Isabella Vásquez</b><small>Dirección · Dirección de diseño</small></button><button type="button" class="mcard" data-id="2" data-m="sebastian" aria-label="Perfil de Sebastián Cortés"><span class="mcard-n">03</span><span class="mcard-photo"><img src="img/equipo/sebastian.jpg" alt="Foto de Sebastián Cortés" width="240" height="240" loading="lazy"></span><b>Sebastián Cortés</b><small>Dirección de desarrollo web · Dirección de sonido</small></button><button type="button" class="mcard" data-id="3" data-m="jaime" aria-label="Perfil de Jaime Hernández"><span class="mcard-n">04</span><span class="mcard-photo"><img src="img/equipo/jaime.jpg" alt="Foto de Jaime Hernández" width="240" height="240" loading="lazy"></span><b>Jaime Hernández</b><small>Asistente de iluminación y sonido · Merchandising</small></button><button type="button" class="mcard" data-id="4" data-m="luisa" aria-label="Perfil de Luisa Vargas"><span class="mcard-n">05</span><span class="mcard-photo"><img src="img/equipo/luisa.jpg" alt="Foto de Luisa Vargas" width="240" height="240" loading="lazy"></span><b>Luisa Vargas</b><small>Asistente de marketing</small></button><button type="button" class="mcard" data-id="5" data-m="victoria" aria-label="Perfil de Victoria Farías"><span class="mcard-n">06</span><span class="mcard-photo"><img src="img/equipo/victoria.jpg" alt="Foto de Victoria Farías" width="240" height="240" loading="lazy"></span><b>Victoria Farías</b><small>Productora · Asistente de diseño</small></button><button type="button" class="mcard" data-id="6" data-m="laura" aria-label="Perfil de Laura Jiménez"><span class="mcard-n">07</span><span class="mcard-photo"><img src="img/equipo/laura.jpg" alt="Foto de Laura Jiménez" width="240" height="240" loading="lazy"></span><b>Laura Jiménez</b><small>Asistente de programación y arte</small></button><button type="button" class="mcard" data-id="7" data-m="alejandro" aria-label="Perfil de Alejandro Rueda"><span class="mcard-n">08</span><span class="mcard-photo"><img src="img/equipo/alejandro.jpg" alt="Foto de Alejandro Rueda" width="240" height="240" loading="lazy"></span><b>Alejandro Rueda</b><small>Director de marketing · Asistente de producción y claqueta</small></button></div>
+            <div class="team-info">
+              <span class="team-counter"><b id="teamNum">01</b> / 08</span>
+              <button type="button" class="btn btn-vf btn-sm px-4" id="teamOpen"><i class="bi bi-person-lines-fill me-2"></i>Ver perfil</button>
+              <span class="team-hint"><i class="bi bi-mouse"></i> Sigue bajando para conocerlos</span>
+            </div>
+          </div>
+        </div>
+
         <div class="row g-4 justify-content-center equipo">
 
           <!-- INTEGRANTE 1 -->
           <div class="col-6 col-md-4 col-lg-3 reveal">
-            <div class="team-card" tabindex="0" role="button" data-profile="juan" aria-haspopup="dialog">
+            <div class="team-card" role="button" tabindex="0" data-member="juan" aria-haspopup="dialog" aria-label="Ver perfil de Juan Bernal">
               <div class="team-photo">
                 <img src="img/equipo/juan.jpg" alt="Foto de Juan Bernal" width="130" height="130" loading="lazy">
               </div>
               <h5>Juan Bernal</h5>
-              <p class="team-role">Asistente de diseño, desarrollo web y animaciones</p><span class="vf-profile-hint">Ver perfil <i class="bi bi-arrow-up-right"></i></span>
+              <p class="team-role">Asistente de diseño y desarrollo web · Animaciones</p>
+              <span class="team-more">Ver perfil <i class="bi bi-arrow-right"></i></span>
             </div>
           </div>
 
           <!-- INTEGRANTE 2 -->
           <div class="col-6 col-md-4 col-lg-3 reveal d1">
-            <div class="team-card" tabindex="0" role="button" data-profile="isabella" aria-haspopup="dialog">
+            <div class="team-card" role="button" tabindex="0" data-member="isabella" aria-haspopup="dialog" aria-label="Ver perfil de Isabella Vásquez">
               <div class="team-photo">
                 <img src="img/equipo/isabella.jpg" alt="Foto de Isabella Vásquez" width="130" height="130"
                   loading="lazy">
               </div>
               <h5>Isabella Vásquez</h5>
-              <p class="team-role">Dirección y dirección de diseño</p><span class="vf-profile-hint">Ver perfil <i class="bi bi-arrow-up-right"></i></span>
+              <p class="team-role">Dirección · Dirección de diseño</p>
+              <span class="team-more">Ver perfil <i class="bi bi-arrow-right"></i></span>
             </div>
           </div>
 
           <!-- INTEGRANTE 3 -->
           <div class="col-6 col-md-4 col-lg-3 reveal d2">
-            <div class="team-card" tabindex="0" role="button" data-profile="sebastian" aria-haspopup="dialog">
+            <div class="team-card" role="button" tabindex="0" data-member="sebastian" aria-haspopup="dialog" aria-label="Ver perfil de Sebastián Cortés">
               <div class="team-photo">
                 <img src="img/equipo/sebastian.jpg" alt="Foto de Sebastián Cortés" width="130" height="130"
                   loading="lazy">
               </div>
               <h5>Sebastián Cortés</h5>
-              <p class="team-role">Dirección de desarrollo web y dirección de sonido</p><span class="vf-profile-hint">Ver perfil <i class="bi bi-arrow-up-right"></i></span>
+              <p class="team-role">Dirección de desarrollo web · Dirección de sonido</p>
+              <span class="team-more">Ver perfil <i class="bi bi-arrow-right"></i></span>
             </div>
           </div>
 
           <!-- INTEGRANTE 4 -->
           <div class="col-6 col-md-4 col-lg-3 reveal d3">
-            <div class="team-card" tabindex="0" role="button" data-profile="jaime" aria-haspopup="dialog">
+            <div class="team-card" role="button" tabindex="0" data-member="jaime" aria-haspopup="dialog" aria-label="Ver perfil de Jaime Hernández">
               <div class="team-photo">
                 <img src="img/equipo/jaime.jpg" alt="Foto de Jaime Hernández" width="130" height="130" loading="lazy">
               </div>
               <h5>Jaime Hernández</h5>
-              <p class="team-role">Asistente de iluminación, sonido y merchandising</p><span class="vf-profile-hint">Ver perfil <i class="bi bi-arrow-up-right"></i></span>
+              <p class="team-role">Asistente de iluminación y sonido · Merchandising</p>
+              <span class="team-more">Ver perfil <i class="bi bi-arrow-right"></i></span>
             </div>
           </div>
 
           <!-- INTEGRANTE 5 -->
           <div class="col-6 col-md-4 col-lg-3 reveal">
-            <div class="team-card" tabindex="0" role="button" data-profile="luisa" aria-haspopup="dialog">
+            <div class="team-card" role="button" tabindex="0" data-member="luisa" aria-haspopup="dialog" aria-label="Ver perfil de Luisa Vargas">
               <div class="team-photo">
                 <img src="img/equipo/luisa.jpg" alt="Foto de Luisa Vargas" width="130" height="130" loading="lazy">
               </div>
               <h5>Luisa Vargas</h5>
-              <p class="team-role">Asistente de marketing de la productora</p><span class="vf-profile-hint">Ver perfil <i class="bi bi-arrow-up-right"></i></span>
+              <p class="team-role">Asistente de marketing</p>
+              <span class="team-more">Ver perfil <i class="bi bi-arrow-right"></i></span>
             </div>
           </div>
 
           <!-- INTEGRANTE 6 -->
           <div class="col-6 col-md-4 col-lg-3 reveal d1">
-            <div class="team-card" tabindex="0" role="button" data-profile="victoria" aria-haspopup="dialog">
+            <div class="team-card" role="button" tabindex="0" data-member="victoria" aria-haspopup="dialog" aria-label="Ver perfil de Victoria Farías">
               <div class="team-photo">
                 <img src="img/equipo/victoria.jpg" alt="Foto de Victoria Farías" width="130" height="130"
                   loading="lazy">
               </div>
               <h5>Victoria Farías</h5>
-              <p class="team-role">Productora y asistente de diseño</p><span class="vf-profile-hint">Ver perfil <i class="bi bi-arrow-up-right"></i></span>
+              <p class="team-role">Productora · Asistente de diseño</p>
+              <span class="team-more">Ver perfil <i class="bi bi-arrow-right"></i></span>
             </div>
           </div>
 
           <!-- INTEGRANTE 7 -->
           <div class="col-6 col-md-4 col-lg-3 reveal d2">
-            <div class="team-card" tabindex="0" role="button" data-profile="laura" aria-haspopup="dialog">
+            <div class="team-card" role="button" tabindex="0" data-member="laura" aria-haspopup="dialog" aria-label="Ver perfil de Laura Jiménez">
               <div class="team-photo">
                 <img src="img/equipo/laura.jpg" alt="Foto de Laura Jiménez" width="130" height="130" loading="lazy">
               </div>
               <h5>Laura Jiménez</h5>
-              <p class="team-role">Asistente de programación y arte</p><span class="vf-profile-hint">Ver perfil <i class="bi bi-arrow-up-right"></i></span>
+              <p class="team-role">Asistente de programación y arte</p>
+              <span class="team-more">Ver perfil <i class="bi bi-arrow-right"></i></span>
             </div>
           </div>
 
           <!-- INTEGRANTE 8 -->
           <div class="col-6 col-md-4 col-lg-3 reveal d3">
-            <div class="team-card" tabindex="0" role="button" data-profile="alejandro" aria-haspopup="dialog">
+            <div class="team-card" role="button" tabindex="0" data-member="alejandro" aria-haspopup="dialog" aria-label="Ver perfil de Alejandro Rueda">
               <div class="team-photo">
                 <img src="img/equipo/alejandro.jpg" alt="Foto de Alejandro Rueda" width="130" height="130"
                   loading="lazy">
               </div>
               <h5>Alejandro Rueda</h5>
-              <p class="team-role">Director de marketing, asistente de producción y claqueta</p><span class="vf-profile-hint">Ver perfil <i class="bi bi-arrow-up-right"></i></span>
+              <p class="team-role">Director de marketing · Asistente de producción y claqueta</p>
+              <span class="team-more">Ver perfil <i class="bi bi-arrow-right"></i></span>
             </div>
           </div>
 
@@ -241,7 +463,7 @@
         <div class="contain-article">
           <div class="group-photo">
             <figure class="group-photo reveal">
-              <img src="img/grupo.webp" alt="Equipo completo de Volframe en el estudio" width="460" height="690"
+              <img src="img/grupo.jpg" alt="Equipo completo de Volframe en el estudio" width="460" height="690"
                 loading="lazy">
             </figure>
           </div>
@@ -442,6 +664,7 @@
        FOOTER
        ========================================================= -->
   <footer>
+    <div class="mega" id="mega" aria-hidden="true">VOLFRAME</div>
     <div class="container">
       <div class="row g-4">
         <div class="col-md-5">
@@ -477,6 +700,10 @@
   </footer>
 
   <button id="toTop" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+  <button id="zeroFloat" class="zero-float" aria-label="Ir a la sección de Zero">
+    <span class="zero-float-ring" aria-hidden="true"></span>
+    <img src="img/mascota/zero-sticker.png" alt="Zero, mascota de Volframe">
+  </button>
 
   <!-- Toast flotante de éxito -->
   <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1100">
@@ -493,10 +720,85 @@
     </div>
   </div>
 
+  <!-- =========================================================
+       FICHA DE INTEGRANTE (se llena desde js/datos.js)
+       ========================================================= -->
+  <div class="modal fade" id="memberModal" tabindex="-1" aria-labelledby="mbName" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable member-dialog">
+      <div class="modal-content member-card">
+        <button type="button" class="btn-close btn-close-white member-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        <div class="modal-body">
+          <div id="mbInfo">
+            <div class="member-photo"><img id="mbPhoto" src="img/equipo/juan.jpg" alt=""></div>
+            <h3 class="member-name" id="mbName"></h3>
+            <p class="member-role" id="mbRole"></p>
+            <ul class="member-links" id="mbLinks"></ul>
+            <div class="text-center">
+              <button type="button" class="btn btn-vf d-none" id="mbShowPhotos"><i class="bi bi-images me-2"></i>Ver fotografías</button>
+            </div>
+          </div>
+
+          <div id="mbGallery" class="d-none">
+            <h3 class="member-name" id="mbGalleryName"></h3>
+            <p class="member-role">Fotografías</p>
+            <div id="mbCarousel" class="carousel slide member-carousel">
+              <div class="carousel-inner" id="mbSlides"></div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#mbCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#mbCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span>
+              </button>
+            </div>
+            <p class="member-count" id="mbCount" aria-live="polite"></p>
+            <div class="text-center">
+              <button type="button" class="btn btn-vf-outline" id="mbBack"><i class="bi bi-arrow-left me-2"></i>Volver al perfil</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visor de videos del portafolio -->
+  <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="vdTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content member-card">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="vdTitle"></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body pt-0"><video id="vdPlayer" controls playsinline></video><img id="vdImage" class="d-none" alt=""></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="zeroModal" tabindex="-1" aria-labelledby="zeroModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content member-card zero-modal-card">
+        <div class="modal-header border-0">
+          <div>
+            <span class="section-tag mb-1 d-inline-block">Mascota VOLFRAME</span>
+            <h5 class="modal-title" id="zeroModalTitle">Presentación de Zero</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <video id="zeroPlayer" controls playsinline poster="img/mascota/zero-poster.jpg">
+            <source src="video/mascota/zero-presentandose.mp4" type="video/mp4">
+            <source src="video/mascota/zero-presentandose.webm" type="video/webm">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <dialog id="vfDetail" class="vf-detail" aria-labelledby="vfDetailTitle"><button type="button" class="vf-close" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button><div id="vfDetailBody"></div></dialog>
+  <script src="js/datos.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/profiles.js"></script>
+  <script src="js/fichas.js"></script>
+  <script src="js/dinamico.js"></script>
+  <script src="js/extras.js"></script>
 </body>
 
 </html>

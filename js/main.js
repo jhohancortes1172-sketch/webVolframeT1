@@ -132,8 +132,8 @@
       const sections = [...links].map(l => document.querySelector(l.getAttribute('href')));
 
       function onScroll() {
-        nav.classList.toggle('scrolled', window.scrollY > 40);
-        toTop.classList.toggle('show', window.scrollY > 500);
+        if (nav) nav.classList.toggle('scrolled', window.scrollY > 40);
+        if (toTop) toTop.classList.toggle('show', window.scrollY > 500);
         const pos = window.scrollY + 140;
         sections.forEach((sec, i) => {
           if (sec && sec.offsetTop <= pos && sec.offsetTop + sec.offsetHeight > pos) {
@@ -144,7 +144,7 @@
       }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
-      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
       /* ---- Cerrar menú móvil al elegir un enlace ---- */
       const navMenu = document.getElementById('navMenu');
@@ -223,12 +223,12 @@
 
       /* ---- Contador de caracteres del buzón ---- */
       const sgMessage = document.getElementById('sgMessage');
-      sgMessage.addEventListener('input', () => { document.getElementById('charNum').textContent = sgMessage.value.length; });
+      if (sgMessage) sgMessage.addEventListener('input', () => { document.getElementById('charNum').textContent = sgMessage.value.length; });
 
       /* ---- BUZÓN DE SUGERENCIAS ---- */
       const sgForm = document.getElementById('suggestionForm');
-      attachLiveValidation(sgForm);
-      sgForm.addEventListener('submit', (e) => {
+      if (sgForm) attachLiveValidation(sgForm);
+      sgForm?.addEventListener('submit', (e) => {
         e.preventDefault();
         let valid = true;
         sgForm.querySelectorAll('.form-control, .form-select').forEach(el => { if (!validateField(el)) valid = false; });
@@ -257,8 +257,8 @@
 
       /* ---- FORMULARIO DE CONTACTO ---- */
       const ctForm = document.getElementById('contactForm');
-      attachLiveValidation(ctForm);
-      ctForm.addEventListener('submit', (e) => {
+      if (ctForm) attachLiveValidation(ctForm);
+      ctForm?.addEventListener('submit', (e) => {
         e.preventDefault();
         let valid = true;
         ctForm.querySelectorAll('.form-control, .form-select').forEach(el => { if (!validateField(el)) valid = false; });
