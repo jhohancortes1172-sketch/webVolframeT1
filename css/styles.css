@@ -267,24 +267,56 @@
     /* =========================================================
        7. FORMULARIOS (buzón y contacto)
        ========================================================= */
-    .form-card { background: var(--vf-card); border: 1px solid var(--vf-border); border-radius: 24px; padding: 2.2rem; backdrop-filter: blur(8px); }
-    .form-control, .form-select {
-      background: rgba(255,255,255,.06); border: 1px solid var(--vf-border); color: #fff; border-radius: 12px; padding: .8rem 1rem;
+    .form-card {
+      background: var(--vf-card);
+      border: 1px solid var(--vf-border);
+      border-radius: 24px;
+      padding: 2.2rem;
+      backdrop-filter: blur(8px);
+    }
+    .form-control,
+    .form-select {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--vf-border);
+      color: #fff;
+      border-radius: 12px;
+      padding: .8rem 1rem;
     }
     .form-control::placeholder { color: rgba(201,205,224,.55); }
-    .form-control:focus, .form-select:focus {
-      background: rgba(255,255,255,.1); color: #fff; border-color: var(--vf-red); box-shadow: 0 0 0 .2rem rgba(230,0,35,.25);
+    .form-control:focus,
+    .form-select:focus {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      border-color: var(--vf-red);
+      box-shadow: 0 0 0 .2rem rgba(230,0,35,.25);
     }
     .form-select option { background: var(--vf-blue-deep); color: #fff; }
     .form-label { font-weight: 500; color: #fff; font-size: .9rem; }
     .invalid-feedback { font-size: .8rem; }
     /* Valoración con estrellas */
-    .star-rating { display: inline-flex; flex-direction: row-reverse; gap: .2rem; }
+    .star-rating {
+      display: inline-flex;
+      flex-direction: row-reverse;
+      gap: .2rem;
+    }
     .star-rating input { display: none; }
-    .star-rating label { font-size: 1.9rem; color: rgba(255,255,255,.25); cursor: pointer; transition: color .2s, transform .2s; }
-    .star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: #ffc107; }
+    .star-rating label {
+      font-size: 1.9rem;
+      color: rgba(255,255,255,.25);
+      cursor: pointer;
+      transition: color .2s, transform .2s;
+    }
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label {
+      color: #ffc107;
+    }
     .star-rating label:hover { transform: scale(1.2); }
-    .char-count { font-size: .75rem; text-align: right; color: var(--vf-gray); }
+    .char-count {
+      font-size: .75rem;
+      text-align: right;
+      color: var(--vf-gray);
+    }
 
     .info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.4rem; }
     .info-icon {

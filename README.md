@@ -1,12 +1,32 @@
 # Volframe - sitio web
 
-Abrir la carpeta en Visual Studio Code y ejecutar `index.html` con la extension **Live Server** (clic derecho > Open with Live Server).
+## Ejecutar con XAMPP
 
-Estructura:
-- index.html
-- css/styles.css
-- js/main.js
-- img/ (logo, favicon, grupo.png, trailer-poster.jpg, equipo/)
-- video/ (trailer-entre-paginas.mp4, vertical 9:16, usado en el hero)
+El formulario de contacto guarda los envíos en MySQL. Después de guardarlo, muestra un enlace al chat de Instagram de Volframe. Instagram requiere que la persona copie y envíe el mensaje manualmente; el sitio no puede enviar un DM automáticamente.
 
-Pendiente de editar en index.html: roles de cada integrante (Rol / Cargo), titulos y contenido del portafolio, y conectar el envio real de los formularios (main.js: handleSuggestion y handleContact).
+1. Copia la carpeta del proyecto a `C:\xampp\htdocs\webVolframeT1`.
+2. Inicia **Apache** y **MySQL** desde el panel de XAMPP.
+3. Abre `http://localhost/phpmyadmin`, selecciona **Importar** y carga `database.sql` si aún no importaste la base de datos.
+4. Revisa las variables de conexión (`$dbHost`, `$dbName`, `$dbUser`, `$dbPassword`) en `api/guardar-contacto.php` y ajústalas a tu instalación local de MySQL.
+5. Abre el sitio en `http://localhost/webVolframeT1/`. No uses Live Server para probar el envío, porque no ejecuta PHP.
+
+Cuando el formulario se guarde, conserva el texto, abre el chat de Instagram y pégalo para enviarlo. Los registros también quedan en `volframe_contacto.contactos`.
+
+Los mensajes quedan en la tabla `volframe_contacto.contactos`. Puedes revisarlos desde phpMyAdmin con:
+
+```sql
+SELECT id, nombre_completo, correo, telefono, asunto, mensaje, fecha_creacion
+FROM contactos
+ORDER BY fecha_creacion DESC;
+```
+
+La conexión configurada inicialmente usa `root` sin contraseña, como algunas instalaciones locales de XAMPP. Usa credenciales seguras y HTTPS antes de publicar el sitio en Internet; no expongas una cuenta administrativa de MySQL.
+
+## Estructura
+
+- `index.html`
+- `css/styles.css`
+- `js/main.js`
+- `api/guardar-contacto.php`
+- `database.sql`
+- `img/` y `video/` (recursos multimedia del sitio)

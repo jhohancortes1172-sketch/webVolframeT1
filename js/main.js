@@ -209,6 +209,11 @@
       function validateField(el) {
         let ok = el.checkValidity();
         if (el.type === 'email') ok = emailRx.test(el.value.trim());
+        if (el.type === 'tel') {
+          const digitCount = el.value.replace(/\D/g, '').length;
+          const validFormat = /^[0-9+(). -]{7,32}$/.test(el.value);
+          ok = ok && validFormat && digitCount >= 7 && digitCount <= 20;
+        }
         if (el.tagName === 'TEXTAREA' || el.type === 'text') ok = ok && el.value.trim().length >= (el.minLength > 0 ? el.minLength : 1);
         el.classList.toggle('is-invalid', !ok);
         el.classList.toggle('is-valid', ok);
@@ -223,59 +228,134 @@
 
       /* ---- Contador de caracteres del buzón ---- */
       const sgMessage = document.getElementById('sgMessage');
-      if (sgMessage) sgMessage.addEventListener('input', () => { document.getElementById('charNum').textContent = sgMessage.value.length; });
+      if (sgMessage) sgMessage.addEventListener('input', () => {
+        document.getElementById('charNum').textContent = sgMessage.value.length;
+      });
 
       /* ---- BUZÓN DE SUGERENCIAS ---- */
       const sgForm = document.getElementById('suggestionForm');
       if (sgForm) attachLiveValidation(sgForm);
-      sgForm?.addEventListener('submit', (e) => {
-        e.preventDefault();
+      sgForm?.addEventListener('submit', async (event) => {
+        event.preventDefault();
         let valid = true;
-        sgForm.querySelectorAll('.form-control, .form-select').forEach(el => { if (!validateField(el)) valid = false; });
+        sgForm.querySelectorAll('.form-control, .form-select').forEach(el => {
+          if (!validateField(el)) valid = false;
+        });
         const rating = sgForm.querySelector('input[name="rating"]:checked');
-        document.getElementById('ratingError').classList.toggle('d-none', !!rating);
+        const status = document.getElementById('sgStatus');
+        const submitButton = sgForm.querySelector('button[type="submit"]');
+
         if (!rating) valid = false;
-        if (!valid) return;
+        if (!valid) {
+          if (status) status.textContent = rating
+            ? 'Revisa los campos marcados e inténtalo de nuevo.'
+            : 'Selecciona una valoración y revisa los campos marcados.';
+          return;
+        }
 
         const data = {
-          nombre: sgForm.sgName.value.trim(),
-          correo: sgForm.sgEmail.value.trim(),
-          tipo: sgForm.sgType.value,
+          nombre: document.getElementById('sgName').value.trim(),
+          email: document.getElementById('sgEmail').value.trim(),
+          tipo: document.getElementById('sgType').value,
           valoracion: Number(rating.value),
-          mensaje: sgForm.sgMessage.value.trim()
+          mensaje: sgMessage.value.trim()
         };
-        handleSuggestion(data);
-        showToast('¡Gracias por tu opinión, ' + data.nombre.split(' ')[0] + '! La recibimos con éxito.');
-        sgForm.reset();
-        sgForm.querySelectorAll('.is-valid,.is-invalid').forEach(el => el.classList.remove('is-valid', 'is-invalid'));
-        document.getElementById('charNum').textContent = '0';
-      });
 
-      /* AQUÍ CONECTAR EL ENVÍO REAL (Formspree, EmailJS, Google Apps Script, backend propio):
-         fetch('https://formspree.io/f/TU_ID', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) }); */
-      function handleSuggestion(data) { console.log('Sugerencia recibida:', data); }
+        if (submitButton) submitButton.disabled = true;
+        if (status) status.textContent = 'Enviando sugerencia...';
+
+        try {
+          const response = await fetch(sgForm.action, {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+          });
+
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+
+          if (status) status.textContent = 'Tu sugerencia se envió correctamente.';
+          showToast('¡Gracias por tu opinión, ' + data.nombre.split(' ')[0] + '! La recibimos con éxito.');
+          sgForm.reset();
+          sgForm.querySelectorAll('.is-valid,.is-invalid').forEach(el => {
+            el.classList.remove('is-valid', 'is-invalid');
+          });
+          document.getElementById('charNum').textContent = '0';
+        } catch (error) {
+          console.error('No se pudo enviar la sugerencia:', error);
+          if (status) status.textContent = 'No se pudo enviar la sugerencia. Inténtalo de nuevo.';
+        } finally {
+          if (submitButton) submitButton.disabled = false;
+        }
+      });
 
       /* ---- FORMULARIO DE CONTACTO ---- */
       const ctForm = document.getElementById('contactForm');
+      const instagramNextStep = document.getElementById('instagramNextStep');
+      let contactSaved = false;
       if (ctForm) attachLiveValidation(ctForm);
-      ctForm?.addEventListener('submit', (e) => {
-        e.preventDefault();
+      const clearSavedContactState = () => {
+        if (!contactSaved) return;
+        contactSaved = false;
+        if (instagramNextStep) instagramNextStep.classList.add('d-none');
+        const status = document.getElementById('ctStatus');
+        if (status) status.textContent = '';
+        const submitButton = ctForm.querySelector('button[type="submit"]');
+        if (submitButton) submitButton.disabled = false;
+      };
+      ctForm?.addEventListener('input', clearSavedContactState);
+      ctForm?.addEventListener('change', clearSavedContactState);
+      ctForm?.addEventListener('submit', async (event) => {
+        event.preventDefault();
         let valid = true;
-        ctForm.querySelectorAll('.form-control, .form-select').forEach(el => { if (!validateField(el)) valid = false; });
-        if (!valid) return;
+        ctForm.querySelectorAll('.form-control, .form-select').forEach(el => {
+          if (!validateField(el)) valid = false;
+        });
+        const status = document.getElementById('ctStatus');
+        const submitButton = ctForm.querySelector('button[type="submit"]');
+
+        if (!valid) {
+          if (status) status.textContent = 'Revisa los campos marcados e inténtalo de nuevo.';
+          return;
+        }
 
         const data = {
-          nombre: ctForm.ctName.value.trim(),
-          correo: ctForm.ctEmail.value.trim(),
-          asunto: ctForm.ctSubject.value,
-          mensaje: ctForm.ctMessage.value.trim()
+          nombre_completo: document.getElementById('ctName').value.trim(),
+          correo: document.getElementById('ctEmail').value.trim(),
+          telefono: document.getElementById('ctPhone').value.trim(),
+          asunto: document.getElementById('ctSubject').value,
+          mensaje: document.getElementById('ctMessage').value.trim()
         };
-        handleContact(data);
-        showToast('Mensaje enviado. ¡Te contactaremos muy pronto!');
-        ctForm.reset();
-        ctForm.querySelectorAll('.is-valid,.is-invalid').forEach(el => el.classList.remove('is-valid', 'is-invalid'));
-      });
 
-      /* AQUÍ CONECTAR EL ENVÍO REAL del formulario de contacto (igual que el buzón). */
-      function handleContact(data) { console.log('Contacto recibido:', data); }
+        if (submitButton) submitButton.disabled = true;
+        if (status) status.textContent = 'Enviando mensaje...';
+
+        try {
+          const response = await fetch(ctForm.action, {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+          });
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || 'HTTP ' + response.status);
+          }
+
+          if (status) status.textContent = result.message;
+          showToast(result.message);
+          if (instagramNextStep) instagramNextStep.classList.remove('d-none');
+          contactSaved = true;
+        } catch (error) {
+          console.error('No se pudo enviar el mensaje de contacto:', error);
+          if (status) status.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo.';
+        } finally {
+          if (submitButton && !contactSaved) submitButton.disabled = false;
+        }
+      });
     });

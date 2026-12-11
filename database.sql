@@ -1,0 +1,18 @@
+CREATE DATABASE IF NOT EXISTS volframe_contacto
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE volframe_contacto;
+
+CREATE TABLE IF NOT EXISTS contactos (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre_completo VARCHAR(150) NOT NULL,
+  correo VARCHAR(254) NOT NULL,
+  telefono VARCHAR(32) NOT NULL,
+  asunto VARCHAR(120) NOT NULL,
+  mensaje TEXT NOT NULL,
+  fecha_creacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
